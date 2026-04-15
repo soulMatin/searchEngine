@@ -33,3 +33,9 @@ build/
 ### VS Code ###
 .vscode/settings.xml
 settings.xml
+
+# Maven cache & resolver temp files
+*.lastUpdated
+resolver-status.properties
+_remote.repositories
+*.sha1
