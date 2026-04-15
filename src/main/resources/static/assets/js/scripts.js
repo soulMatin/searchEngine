@@ -1553,11 +1553,19 @@ var API = function(){
                     }
                     $searchResults.find('.SearchResult-amount').text(result.count);
                     var scroll = $(window).scrollTop();
+
                     result.data.forEach(function(page){
+                        var url = (page.adress || page.address || page.site || '') + (page.uri || '');
+
+                        if (data.query) {
+                            url += (url.indexOf('?') >= 0 ? '&' : '?') + 'highlight=' + encodeURIComponent(data.query);
+                        }
+
                         $content.append('<div class="SearchResult-block">' +
 //                            '<a href="' + page.site + page.uri +'" target="_blank" data-external="true" class="SearchResult-siteTitle">'
 
-                            '<a href="' + page.adress + page.uri +'" target="_blank" class="SearchResult-siteTitle">' +
+//                            '<a href="' + page.adress + page.uri +'" target="_blank" class="SearchResult-siteTitle">' +
+                              ' <a href= "' + url +'" target= "_blank " class= "SearchResult-siteTitle " >' +
                                 (!data.siteName ? page.siteName + ' - ': '') +
                                 page.title +
                             '</a>' +
